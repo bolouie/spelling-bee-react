@@ -21,12 +21,16 @@ export function Play({ centerLetter, outerLetters }: PlayProps) {
         setCurrentInput(currentInput + letter);
     }
 
+    function handleDelete() {
+        setCurrentInput(currentInput.slice(0, -1));
+    }
+
     return (
         <section aria-labelledby="play-heading">
             <h2 id="play-heading" className="visually-hidden">Puzzle</h2>
             <WordPreview word={currentInput} />
             <Hive centerLetter={centerLetter} outerLetters={letterOrder} onSelect={handleSelect} />
-            <Controls onShuffle={handleShuffle} />
+            <Controls onShuffle={handleShuffle} onDelete={handleDelete} />
         </section>
     )
 }
