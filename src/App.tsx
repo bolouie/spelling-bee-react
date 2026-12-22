@@ -1,14 +1,18 @@
-import { Header } from './components/Header'
-import { Play } from './components/Play'
-import './App.css'
+import { Header } from './components/Header';
+import { Play } from './components/Play';
+import samplePuzzle from './data/sample-puzzle.json';
+import type { Puzzle } from './types';
+import './App.css';
+
+const puzzle: Puzzle = samplePuzzle;
 
 function App() {
 
   return (
     <>
-      <Header date="2026-10-12" />
+      <Header date={puzzle.date} />
       <main>
-        <Play centerLetter="A" outerLetters={["B", "C", "D", "E", "F", "G"]} />
+        <Play puzzle={puzzle} />
       </main>
     </>
   )

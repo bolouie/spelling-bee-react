@@ -3,14 +3,14 @@ import { Hive } from "./Hive";
 import { Controls } from "./Controls";
 import { shuffle } from "../utils/shuffle";
 import { WordPreview } from "./WordPreview";
+import type { Puzzle } from "../types";
 
 type PlayProps = {
-    centerLetter: string;
-    outerLetters: string[];
+    puzzle: Puzzle;
 }
 
-export function Play({ centerLetter, outerLetters }: PlayProps) {
-    const [letterOrder, setLetterOrder] = useState(outerLetters);
+export function Play({ puzzle }: PlayProps) {
+    const [letterOrder, setLetterOrder] = useState(puzzle.outerLetters);
     const [currentInput, setCurrentInput] = useState("");
 
     function handleShuffle() {
@@ -29,7 +29,7 @@ export function Play({ centerLetter, outerLetters }: PlayProps) {
         <section aria-labelledby="play-heading">
             <h2 id="play-heading" className="visually-hidden">Puzzle</h2>
             <WordPreview word={currentInput} />
-            <Hive centerLetter={centerLetter} outerLetters={letterOrder} onSelect={handleSelect} />
+            <Hive centerLetter={puzzle.centerLetter} outerLetters={letterOrder} onSelect={handleSelect} />
             <Controls onShuffle={handleShuffle} onDelete={handleDelete} />
         </section>
     )
