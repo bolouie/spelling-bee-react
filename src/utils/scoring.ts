@@ -18,7 +18,7 @@ export function getRank(score: number, maxScore: number): string {
 
 export function scoreWord(word: string, pangrams: string[]): number {
     const base = word.length === 4 ? 1 : word.length;
-    return pangrams.includes(word) ? 14 : base;
+    return pangrams.includes(word) ? base + 7 : base;
 }
 
 export function scoreWords(words: string[], pangrams: string[]): number {
