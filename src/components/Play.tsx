@@ -10,12 +10,13 @@ import { ScoreTracker } from "./ScoreTracker";
 
 type PlayProps = {
     puzzle: Puzzle;
+    foundWords: string[];
+    onWordFound: (word: string) => void;
 }
 
-export function Play({ puzzle }: PlayProps) {
+export function Play({ puzzle, foundWords, onWordFound }: PlayProps) {
     const [letterOrder, setLetterOrder] = useState(puzzle.outerLetters);
     const [currentInput, setCurrentInput] = useState("");
-    const [foundWords, setFoundWords] = useState<string[]>([]);
     const [message, setMessage] = useState("");
 
     const score = scoreWords(foundWords, puzzle.pangrams);
@@ -45,7 +46,7 @@ export function Play({ puzzle }: PlayProps) {
         } else if (!puzzle.answers.includes(currentInput)) {
             setMessage("Not in word list");
         } else {
-            setFoundWords([...foundWords, currentInput]);
+            onWordFound(currentInput);
             setMessage(puzzle.pangrams.includes(currentInput) ? "Pangram!" : "Good!");
         }
         setCurrentInput("");
