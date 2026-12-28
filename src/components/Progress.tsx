@@ -1,6 +1,7 @@
 import { ScoreTracker } from "./ScoreTracker";
 import type { Puzzle } from "../types";
 import { getRank, scoreWords } from "../utils/scoring";
+import { FoundWords } from "./FoundWords";
 
 type ProgressProps = {
     puzzle: Puzzle;
@@ -17,6 +18,7 @@ export function Progress({ puzzle, foundWords }: ProgressProps) {
         <section aria-labelledby="progress-heading">
             <h2 id="progress-heading" className="visually-hidden">Rank: {rank}, Score: {score}</h2>
             <ScoreTracker rank={rank} score={score} />
+            <FoundWords words={foundWords} />
         </section>
     )
 }
