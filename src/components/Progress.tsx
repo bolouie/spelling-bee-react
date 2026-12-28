@@ -16,7 +16,7 @@ export function Progress({ puzzle, foundWords }: ProgressProps) {
 
     return (
         <section aria-labelledby="progress-heading">
-            <h2 id="progress-heading" className="visually-hidden">Rank: {rank}, Score: {score}</h2>
+            <h2 id="progress-heading" className="visually-hidden">Your progress</h2>
             <ScoreTracker rank={rank} score={score} />
             <FoundWords words={foundWords} />
         </section>
