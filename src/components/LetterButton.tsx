@@ -8,7 +8,7 @@ type LetterButtonProps = {
 
 export function LetterButton({ letter, isCenter, onSelect }: LetterButtonProps) {
     const className = isCenter ? `${styles.letter} ${styles.center}` : styles.letter;
-    const label = isCenter ? `${letter}, centre letter` : undefined;
+    const label = isCenter ? `${letter}, center letter` : undefined;
 
     return (
         <button type="button" className={className} aria-label={label} onClick={() => onSelect(letter)}>
