@@ -2,11 +2,9 @@ import { useState } from "react";
 import { Hive } from "./Hive";
 import { Controls } from "./Controls";
 import { shuffle } from "../utils/shuffle";
-import { getRank, scoreWords } from "../utils/scoring";
 import { WordPreview } from "./WordPreview";
 import type { Puzzle } from "../types";
 import { StatusMessage } from "./StatusMessage";
-import { ScoreTracker } from "./ScoreTracker";
 
 type PlayProps = {
     puzzle: Puzzle;
@@ -18,10 +16,6 @@ export function Play({ puzzle, foundWords, onWordFound }: PlayProps) {
     const [letterOrder, setLetterOrder] = useState(puzzle.outerLetters);
     const [currentInput, setCurrentInput] = useState("");
     const [message, setMessage] = useState("");
-
-    const score = scoreWords(foundWords, puzzle.pangrams);
-    const maxScore = scoreWords(puzzle.answers, puzzle.pangrams);
-    const rank = getRank(score, maxScore);
 
     function handleShuffle() {
         setLetterOrder(shuffle(letterOrder));
@@ -56,7 +50,6 @@ export function Play({ puzzle, foundWords, onWordFound }: PlayProps) {
     return (
         <section aria-labelledby="play-heading">
             <h2 id="play-heading" className="visually-hidden">Puzzle</h2>
-            <ScoreTracker rank={rank} score={score} />
             <StatusMessage message={message} />
             <WordPreview word={currentInput} />
             <Hive centerLetter={puzzle.centerLetter} outerLetters={letterOrder} onSelect={handleSelect} />
