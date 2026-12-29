@@ -3,55 +3,40 @@ import { Hive } from "./Hive";
 import { Controls } from "./Controls";
 import { shuffle } from "../utils/shuffle";
 import { WordPreview } from "./WordPreview";
-import type { Puzzle } from "../types";
+import type { GameState, Puzzle } from "../types";
 import { StatusMessage } from "./StatusMessage";
+import type { GameAction } from "../utils/gameReducer"
 
 type PlayProps = {
     puzzle: Puzzle;
-    foundWords: string[];
-    onWordFound: (word: string) => void;
+    state: GameState;
+    dispatch: (action: GameAction) => void;
 }
 
-export function Play({ puzzle, foundWords, onWordFound }: PlayProps) {
+export function Play({ puzzle, state, dispatch }: PlayProps) {
     const [letterOrder, setLetterOrder] = useState(puzzle.outerLetters);
-    const [currentInput, setCurrentInput] = useState("");
-    const [message, setMessage] = useState("");
 
     function handleShuffle() {
         setLetterOrder(shuffle(letterOrder));
     }
 
     function handleSelect(letter: string) {
-        setCurrentInput(currentInput + letter);
-        setMessage("");
+        dispatch({ type: "letterAdded", letter })
     }
 
     function handleDelete() {
-        setCurrentInput(currentInput.slice(0, -1));
+        dispatch({ type: "letterDeleted" })
     }
 
     function handleSubmit() {
-        if (currentInput.length < 4) {
-            setMessage("Too short");
-        } else if (!currentInput.includes(puzzle.centerLetter)) {
-            setMessage(`Missing center letter: ${puzzle.centerLetter}`);
-        } else if (foundWords.includes(currentInput)) {
-            setMessage("Already found");
-        } else if (!puzzle.answers.includes(currentInput)) {
-            setMessage("Not in word list");
-        } else {
-            onWordFound(currentInput);
-            setMessage(puzzle.pangrams.includes(currentInput) ? "Pangram!" : "Good!");
-        }
-        setCurrentInput("");
-
+        dispatch({ type: "wordSubmitted", puzzle })
     }
 
     return (
         <section aria-labelledby="play-heading">
             <h2 id="play-heading" className="visually-hidden">Puzzle</h2>
-            <StatusMessage message={message} />
-            <WordPreview word={currentInput} />
+            <StatusMessage message={state.message} />
+            <WordPreview word={state.currentInput} />
             <Hive centerLetter={puzzle.centerLetter} outerLetters={letterOrder} onSelect={handleSelect} />
             <Controls onShuffle={handleShuffle} onDelete={handleDelete} onEnter={handleSubmit} />
         </section>
