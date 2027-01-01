@@ -13,7 +13,10 @@ function App() {
   const [load, setLoad] = useState<LoadState>({ status: "loading" })
 
   useEffect(() => {
+    let ignore = false;
+
     async function loadPuzzle() {
+
       try {
         // 1. ask for /puzzles(date).json, and wait for the answer
         const response = await fetch(`/puzzles/${date}.json`);
@@ -23,12 +26,13 @@ function App() {
         const puzzle: Puzzle = await response.json();
 
         // 3. set load to ready, with the puzzle we just got
-        setLoad({ status: "ready", puzzle });
+        if (!ignore) setLoad({ status: "ready", puzzle });
       } catch {
-        setLoad({ status: "error" });
+        if (!ignore) setLoad({ status: "error" });
       }
     }
     loadPuzzle();
+    return () => { ignore = true; };
   }, []);
 
   return (
