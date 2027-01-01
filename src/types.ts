@@ -12,3 +12,8 @@ export type GameState = {
     currentInput: string;
     message: string;
 };
+
+export type LoadState =
+    | { status: "loading" }
+    | { status: "error" }
+    | { status: "ready"; puzzle: Puzzle }
