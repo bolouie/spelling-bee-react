@@ -7,10 +7,9 @@ import { useEffect } from 'react';
 
 import './App.css';
 
-const date = "2026-12-22"; // change to "2026-12-25" to test the error state
-
 function App() {
   const [load, setLoad] = useState<LoadState>({ status: "loading" })
+  const [date, setDate] = useState("2026-12-22");
 
   useEffect(() => {
     let ignore = false;
@@ -33,15 +32,20 @@ function App() {
     }
     loadPuzzle();
     return () => { ignore = true; };
-  }, []);
+  }, [date]);
 
   return (
     <>
       <Header date={date} />
       <main>
+        <label htmlFor="puzzle-date">Puzzle</label>
+        <select id="puzzle-date" value={date} onChange={(e) => setDate(e.target.value)}>
+          <option value="2026-12-22">December 22, 2026</option>
+          <option value="2026-12-23">December 23, 2026</option>
+        </select>
         {load.status === "loading" && <p role="status">Loading the puzzle...</p>}
         {load.status === "error" && <p role="alert">Error loading the puzzle.</p>}
-        {load.status === "ready" && <Game puzzle={load.puzzle} />}
+        {load.status === "ready" && <Game key={load.puzzle.date} puzzle={load.puzzle} />}
       </main>
     </>
   );
