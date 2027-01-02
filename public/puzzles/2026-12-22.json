@@ -1,0 +1,57 @@
+{
+    "date": "2026-12-22",
+    "centerLetter": "I",
+    "outerLetters": [
+        "K",
+        "T",
+        "C",
+        "H",
+        "E",
+        "N"
+    ],
+    "validLetters": [
+        "I",
+        "K",
+        "T",
+        "C",
+        "H",
+        "E",
+        "N"
+    ],
+    "pangrams": [
+        "KITCHEN",
+        "THICKEN"
+    ],
+    "answers": [
+        "CHIC",
+        "CHICKEN",
+        "CHIN",
+        "CINCH",
+        "ETHIC",
+        "ETHNIC",
+        "HINT",
+        "HITCH",
+        "INCH",
+        "ITCH",
+        "KINETIC",
+        "KITCHEN",
+        "KITE",
+        "KITTEN",
+        "KNIT",
+        "NICE",
+        "NICHE",
+        "NICK",
+        "NINE",
+        "NINTH",
+        "TECHNIC",
+        "THICK",
+        "THICKEN",
+        "THICKET",
+        "THIN",
+        "THINE",
+        "THINK",
+        "TICK",
+        "TICKET",
+        "TINT"
+    ]
+}
